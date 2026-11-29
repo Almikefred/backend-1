@@ -322,5 +322,5 @@ MIT © Zenith Protocol Contributors
 
 ## Handsoff notes
 
-<!-- handsoff-issue-408 -->
-- #408: Error responses carry no machine-readable code for assistive tooling
+<!-- handsoff-issue-421 -->
+- #421: Database migration runner exits without saying which migration failed
