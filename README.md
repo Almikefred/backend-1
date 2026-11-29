@@ -322,8 +322,5 @@ MIT © Zenith Protocol Contributors
 
 ## Handsoff notes
 
-<!-- handsoff-issue-411 -->
-- #411: Health and readiness responses are indistinguishable to a screen reader
-
-<!-- handsoff-issue-412 -->
-- #412: Validation errors report only the first failing field
+<!-- handsoff-issue-421 -->
+- #421: Database migration runner exits without saying which migration failed
