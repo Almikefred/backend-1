@@ -322,5 +322,5 @@ MIT © Zenith Protocol Contributors
 
 ## Handsoff notes
 
-<!-- handsoff-issue-401 -->
-- #401: `docs/notifications.md` lists webhook events the dispatcher never emits
+<!-- handsoff-issue-421 -->
+- #421: Database migration runner exits without saying which migration failed
