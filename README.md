@@ -322,5 +322,5 @@ MIT © Zenith Protocol Contributors
 
 ## Handsoff notes
 
-<!-- handsoff-issue-393 -->
-- #393: `docs/chain-api.md` documents a `GET /chain/status` endpoint that does not exist
+<!-- handsoff-issue-421 -->
+- #421: Database migration runner exits without saying which migration failed
