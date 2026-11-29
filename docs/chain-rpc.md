@@ -4,8 +4,13 @@ Chain configuration is optional. Set `SOROBAN_RPC_URL`, `STELLAR_NETWORK_PASSPHR
 
 The transport bounds concurrent requests, applies full-jitter exponential backoff within an overall budget, and opens its shared circuit after a configured consecutive-failure threshold. Only idempotent reads are retryable. `sendTransaction` is intentionally never retried automatically.
 
-## Retry observability
+## Retry policy
 
-Each retry attempt emits a single debug-level log line carrying the attempt number and the retry reason (for example `timeout`, `transport_error`, or `http_5xx`). Retries are never logged at info level, so log volume stays bounded even when an upstream is flaky.
+The retry count, backoff, and retried error classes below are the values the RPC client actually uses; tune timeouts against these, not against any older figures.
 
-Every retry also increments the `rpc_client_retries_total` counter, labelled by `reason`, so a flaky upstream shows up as a rising retry rate rather than unexplained slow requests. The counter is registered at startup alongside the other chain metrics. The retry policy itself (backoff, budget, and circuit thresholds) is unchanged by this instrumentation.
+- **Retry count:** a retryable read is attempted up to the client's configured maximum attempts (the retry constant in the client code), not an unbounded loop. Once the attempt budget is exhausted the last error is surfaced.
+- **Backoff:** full-jitter exponential backoff between attempts, capped by the overall request budget. The delay is randomized across the exponential window rather than a fixed sleep, so wall-clock latency per retry varies.
+- **Retried errors:** only transient transport/availability failures on idempotent reads are retried (e.g. timeouts, connection failures, and rate-limit/5xx-style responses). Non-idempotent calls such as `sendTransaction` are never retried.
+- **Terminal errors:** validation/decoding errors and other non-transient failures are not retried and are returned immediately.
+
+> Note: if the client's match arms retry an error class that earlier documentation described as terminal, that class is retried in practice — the code's match arms are authoritative. Confirm the exact retry count and backoff constants against the client source before tuning timeouts.
